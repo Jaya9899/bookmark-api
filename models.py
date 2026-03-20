@@ -28,7 +28,25 @@ class Bookmark(Base):
     search_vector=Column(TSVECTOR,nullable=True)
     tags=relationship("Tag", secondary=bookmark_tags,back_populates="bookmarks")
     
-    # TSVECTOR is a PostgreSQL data type for full-text search
-    # It stores a sorted list of lexemes (words) extracted from documents
-    # Used with GIN indexes for efficient full-text search queries
+    #time for some info dump
+    #TSVECTOR
+    #its a special datatype in postgres its basically used to define a column.
+    #it is used to perform full text search FTS with postgres
+"""
+To implement basic search we use the SQL LIKE operator.
+this is like simple pattern matching. for stuff like username autocomplete, this is good enuf.
+but there's no feasibility to search based on synonyms or derived words using patterns
+you cant also provide ranking or search results which becomes tough when we match with over 1000 records
+and they're SLOW
+
+so we have tsquery and tsvector.
+tsvector is a sorted list of distinct lexemes (words) that are extracted from a document and stored in a column.
+tsquery is a representation of a search query that can be used to match against tsvector columns.
+
+and now to speed up the search we have to pre compute the ts vectors and store then in a gin index.
+GiN or Generlized Inverted Index is a trype of index used for full search.
+It works like a glossary. where the inverted index says where each word is in the doc
+
+"""
+    
     
